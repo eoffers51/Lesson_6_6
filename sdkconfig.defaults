@@ -1,0 +1,12 @@
+# Lets a fresh build directory find the target without `idf.py set-target`.
+CONFIG_IDF_TARGET="esp32s3"
+
+# Board: ESP32-S3-WROOM-1-N16R8 (16 MB flash).
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+
+# Every deep-sleep wake-up is a full boot, so the INFO boot logs would repeat every 10 s and
+# bury the logger's own lines. WARN keeps warnings and errors and hides the rest.
+# The ROM's first lines (ESP-ROM:..., rst:..., boot:...) are printed before any of this
+# and still appear.
+CONFIG_BOOTLOADER_LOG_LEVEL_WARN=y
+CONFIG_LOG_DEFAULT_LEVEL_WARN=y
